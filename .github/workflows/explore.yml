@@ -1,0 +1,22 @@
+name: 料金ページ探し
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: '調べるページのURL（スペース区切り）'
+        required: true
+
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/explore.mjs $URLS
+        env:
+          URLS: ${{ inputs.urls }}
