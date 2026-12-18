@@ -1,0 +1,13 @@
+{
+  "name": "tsushin-hikaku",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "verify": "node scripts/verify.mjs",
+    "start": "npx --yes serve -l 8080 ."
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スマホ料金プラン比較</title>
+<meta name="claude:search" content="日本の大手キャリア、オンライン専用プラン、サブブランド、格安SIMの月額料金を比べるスマホ向けアプリ。使うデータ量と通話の量を選ぶと各社の最安プランが安い順の横棒グラフで並び、年額、回線、公式サイト、公式ページとの照合日も確認できる。ホーム画面に追加できる料金比較・プラン診断アプリ。">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="料金比較">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f1ee);--sub:light-dark(#5b5b57,#a9a9a3);--con:light-dark(#d8d8d4,#2c2c2a);--line:light-dark(#e6e6e2,#333331);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 14px}
+p{margin:0}
+.note{color:var(--sub);font-size:14px}
+header{border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.ctl{background:var(--con);padding:20px;display:grid;gap:18px}
+.ctl label,.ctl legend{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+fieldset{border:0;padding:0;margin:0}
+.gbv{font:700 40px/1 "Hanken Grotesk",sans-serif}
+.gbv small{font-size:16px;margin-left:4px}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button,select,input[type=search]{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 12px;border-radius:0;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+select,input[type=search]{width:100%}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.best{background:var(--y);color:#111;padding:16px 18px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+.best b{font:700 clamp(30px,5vw,44px)/1 "Hanken Grotesk",sans-serif}
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.row .n{font-weight:700;line-height:1.25}
+.row .n span{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+.bar{height:22px;background:var(--con);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.row:first-child .bar i{background:var(--ink)}
+.row .p{text-align:right;font:700 18px/1.2 "Hanken Grotesk",sans-serif}
+.row .p span{display:block;font:400 13px "Noto Sans JP",sans-serif;color:var(--sub)}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 6em}.row .bar{grid-column:1/-1;order:3;height:12px}}
+.warn{font-style:normal;font-weight:700;border-bottom:2px solid var(--y)}
+.empty{padding:20px;background:var(--con)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:500}
+td.num{text-align:right;font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--sub);padding:0 6px;white-space:nowrap}
+a{color:inherit}
+.bar2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:10px;margin-bottom:12px}
+@media(max-width:600px){.bar2{grid-template-columns:minmax(0,1fr)}}
+details{margin-top:24px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:200px;font:14px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:8px}
+.btn{font:inherit;min-height:44px;padding:0 16px;background:var(--ink);color:var(--bg);border:0;cursor:pointer;margin-top:8px;margin-right:8px}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--sub)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band" style="padding-block:24px">
+  <div class="wrap">
+    <h1>スマホ料金プラン比較</h1>
+    <p class="note">大手キャリア・オンライン専用・サブブランド・格安SIMの月額（税込）を、使い方に合わせて安い順に表示します。<span id="asof"></span></p>
+  </div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap top">
+    <form class="ctl" id="f">
+      <div>
+        <label for="gb">毎月のデータ量</label>
+        <div class="gbv" id="gbv">20<small>GB</small></div>
+        <input type="range" id="gb" min="0" max="11" step="1" value="5" aria-describedby="gbv">
+      </div>
+      <fieldset>
+        <legend>通話</legend>
+        <select id="call">
+          <option value="none">ほぼ使わない（従量制でOK）</option>
+          <option value="short">5分以内の通話が多い</option>
+          <option value="full">長電話する（かけ放題）</option>
+        </select>
+      </fieldset>
+      <fieldset>
+        <legend>種類</legend>
+        <div class="chips" id="types"></div>
+      </fieldset>
+      <fieldset>
+        <legend>回線</legend>
+        <div class="chips" id="nets"></div>
+      </fieldset>
+    </form>
+
+    <div>
+      <div class="head">
+        <h2 id="rh">各社の最安プラン</h2>
+        <span class="note">1社につき条件を満たす最安の1プラン（速度制限つき使い放題は除外）</span>
+      </div>
+      <div class="best" id="best"></div>
+      <div class="rows" id="rank"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>全プラン一覧</h2>
+    <div class="bar2">
+      <input type="search" id="q" placeholder="会社名・プラン名で検索（例：ahamo、IIJ）" aria-label="プラン検索">
+      <select id="sort" aria-label="並び替え">
+        <option value="p">月額が安い順</option>
+        <option value="gb">データ量が多い順</option>
+        <option value="c">会社名順</option>
+      </select>
+    </div>
+    <div class="scroll">
+      <table class="stack" id="list">
+        <thead><tr><th>会社</th><th>プラン</th><th>データ</th><th>月額</th><th>回線</th><th>通話</th><th>メモ</th><th>確認日</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px">料金は毎日、各社の公式ページに同じ月額が載っているかを自動で確認しています。「要確認」は公式ページで見つからなかったプランです（改定・終了の可能性）。割引（光回線・家族・カード払いなど）は含みません。各社は頻繁に改定するため、契約前に必ず公式サイトで最新料金を確認してください。</p>
+
+  </div>
+</section>
+</main>
+
+<script>
+{
+let data = [], status = {results:{}};
+const GBS = [1,3,5,10,15,20,30,40,50,70,100,999];
+const TYPES = ['大手','オンライン','サブブランド','格安SIM'];
+const NETS = ['ドコモ','au','ソフトバンク','楽天'];
+const UKEY = 'tsushin-ui-v1';
+const $ = i => document.getElementById(i);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yen = n => n.toLocaleString('ja-JP') + '円';
+const gbt = g => g >= 999 ? '無制限' : g + 'GB';
+
+let ui = {gb:5, call:'none', types:[...TYPES], nets:[...NETS]};
+try { Object.assign(ui, JSON.parse(localStorage.getItem(UKEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(UKEY, JSON.stringify(ui)); } catch (e) {} };
+
+
+const chips = (el, all, key) => {
+  el.innerHTML = all.map(v => `<button type="button" data-v="${esc(v)}" aria-pressed="${ui[key].includes(v)}">${esc(v)}</button>`).join('');
+  el.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const v = b.dataset.v, s = new Set(ui[key]);
+    s.has(v) ? s.delete(v) : s.add(v);
+    ui[key] = all.filter(x => s.has(x));
+    b.setAttribute('aria-pressed', s.has(v));
+    draw();
+  };
+};
+chips($('types'), TYPES, 'types');
+chips($('nets'), NETS, 'nets');
+
+const cost = (x, call) => {
+  if (call === 'none') return x.p;
+  const add = call === 'short' ? x.c5 : x.cf;
+  return add == null ? null : x.p + add;
+};
+const netOk = x => ui.nets.some(n => x.net.split('/').includes(n));
+
+function draw() {
+  const need = GBS[ui.gb];
+  $('gbv').innerHTML = need >= 999 ? '無制限' : need + '<small>GB</small>';
+  $('gb').value = ui.gb; $('call').value = ui.call;
+  const callTxt = {none:'', short:'・5分かけ放題込み', full:'・かけ放題込み'}[ui.call];
+  $('rh').textContent = `${gbt(need)}以上使えるプラン${callTxt}`;
+  const best = {};
+  for (const x of data) {
+    if (x.slow || x.gb < need || !ui.types.includes(x.t) || !netOk(x)) continue;
+    const c = cost(x, ui.call); if (c == null) continue;
+    if (!best[x.c] || c < best[x.c].cost) best[x.c] = {...x, cost:c};
+  }
+  const r = Object.values(best).sort((a, b) => a.cost - b.cost);
+  const max = Math.max(...r.map(x => x.cost), 1);
+  if (!r.length) {
+    $('best').style.display = 'none';
+    $('rank').innerHTML = '<div class="empty">条件に合うプランがありません。データ量を減らすか、種類・回線を増やしてください。</div>';
+  } else {
+    const b = r[0];
+    $('best').style.display = '';
+    $('best').innerHTML = `<span>最安は <strong>${esc(b.c)}</strong>「${esc(b.n)}」</span><b>${yen(b.cost)}<small style="font-size:16px">/月</small></b><span>年 ${yen(b.cost*12)}${r[1] ? `・2位より年 ${yen((r[1].cost-b.cost)*12)} お得` : ''}</span>`;
+    $('rank').innerHTML = r.map(x => `<div class="row"><div class="n">${esc(x.c)}<span>${esc(x.n)}・${gbt(x.gb)}${status.results[x.id] && !status.results[x.id].ok ? '・<em class="warn">要確認</em>' : ''}</span></div><div class="bar"><i style="width:${(x.cost/max*100).toFixed(1)}%"></i></div><div class="p">${yen(x.cost)}<span>年 ${yen(x.cost*12)}</span></div></div>`).join('');
+  }
+  table();
+  save();
+}
+
+const chkTxt = x => { const r = status.results[x.id]; return !r ? '未確認' : r.ok ? r.lastOk : '要確認' + (r.lastOk ? `（最終 ${r.lastOk}）` : ''); };
+const chk = x => { const r = status.results[x.id], t = esc(chkTxt(x)); return r && !r.ok ? `<span class="warn">${t}</span>` : t; };
+function table() {
+  const q = $('q').value.trim().toLowerCase(), s = $('sort').value;
+  let rows = data.filter(x => !q || (x.c + x.n + x.net + x.t).toLowerCase().includes(q));
+  rows = rows.slice().sort(s === 'p' ? (a, b) => a.p - b.p : s === 'gb' ? (a, b) => b.gb - a.gb || a.p - b.p : (a, b) => a.c.localeCompare(b.c, 'ja') || a.p - b.p);
+  const callCell = x => x.c5 === 0 && x.cf === 0 ? '通話無料' : x.c5 === 0 ? '5分込み' : (x.c5 != null ? '5分 +' + yen(x.c5) : '');
+  $('tb').innerHTML = rows.map(x => `<tr><td><strong>${esc(x.c)}</strong> <span class="tag">${esc(x.t)}</span></td><td><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a></td><td>${gbt(x.gb)}</td><td class="num">${yen(x.p)}</td><td>${esc(x.net)}</td><td>${esc(callCell(x))}</td><td>${esc(x.m || '')}</td><td>${chk(x)}</td></tr>`).join('');
+  tableRows = rows.map(x => ({'会社':x.c,'種類':x.t,'プラン':x.n,'データ':gbt(x.gb),'月額(税込)':yen(x.p),'回線':x.net,'通話':callCell(x),'メモ':x.m||'','確認日':chkTxt(x),'公式サイト':x.u}));
+}
+let tableRows = [];
+addEventListener('claude:export', e => e.detail.setRows('#list', tableRows));
+
+$('gb').addEventListener('input', e => { ui.gb = +e.target.value; draw(); });
+$('call').addEventListener('change', e => { ui.call = e.target.value; draw(); });
+$('q').addEventListener('input', table);
+$('sort').addEventListener('change', table);
+$('f').addEventListener('submit', e => e.preventDefault());
+
+const ok = x => status.results[x.id];
+const load = async () => {
+  try {
+    const [p, st] = await Promise.all(['data/plans.json', 'data/status.json'].map(u => fetch(u, {cache:'no-cache'}).then(r => { if (!r.ok) throw r.status; return r.json(); })));
+    data = p; status = st || status;
+    $('asof').textContent = status.checkedAt ? `（公式サイトとの照合：${status.checkedAt}）` : '';
+    draw();
+  } catch (e) {
+    $('rank').innerHTML = '<div class="empty">料金データを読み込めませんでした。通信状態を確認して再読み込みしてください。</div>';
+    $('best').style.display = 'none';
+  }
+};
+load();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
