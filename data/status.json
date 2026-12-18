@@ -1,1 +1,182 @@
-{"checkedAt":null,"results":{}}
+{
+ "checkedAt": "2026-12-19",
+ "results": {
+  "docomo-unlimited": {
+   "ok": false,
+   "lastOk": null
+  },
+  "docomo-4gb": {
+   "ok": false,
+   "lastOk": null
+  },
+  "docomo-10gb": {
+   "ok": false,
+   "lastOk": null
+  },
+  "ahamo-30gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "ahamo-110gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "au-unlimited": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "au-unlimited-manekatsu": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "povo-3gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "povo-30gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "uq-4gb": {
+   "ok": false,
+   "lastOk": null
+  },
+  "uq-30gb": {
+   "ok": false,
+   "lastOk": null
+  },
+  "uq-35gb-komikomi": {
+   "ok": false,
+   "lastOk": null
+  },
+  "softbank-unlimited": {
+   "ok": false,
+   "lastOk": null
+  },
+  "softbank-30gb": {
+   "ok": false,
+   "lastOk": null
+  },
+  "linemo-3gb": {
+   "ok": false,
+   "lastOk": null
+  },
+  "linemo-10gb": {
+   "ok": false,
+   "lastOk": null
+  },
+  "linemo-30gb": {
+   "ok": false,
+   "lastOk": null
+  },
+  "ymobile-5gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "ymobile-30gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "ymobile-35gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "rakuten-3gb": {
+   "ok": false,
+   "lastOk": null
+  },
+  "rakuten-20gb": {
+   "ok": false,
+   "lastOk": null
+  },
+  "rakuten-unlimited": {
+   "ok": false,
+   "lastOk": null
+  },
+  "iijmio-2gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "iijmio-5gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "iijmio-10gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "iijmio-15gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "iijmio-25gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "iijmio-35gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "iijmio-55gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "mineo-5gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "mineo-10gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "mineo-20gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "mineo-unlimited-slow": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "nihontsushin-20gb": {
+   "ok": false,
+   "lastOk": null,
+   "error": "ページを開けませんでした"
+  },
+  "nuro-3gb": {
+   "ok": false,
+   "lastOk": null
+  },
+  "nuro-5gb": {
+   "ok": false,
+   "lastOk": null
+  },
+  "nuro-10gb": {
+   "ok": false,
+   "lastOk": null
+  },
+  "nuro-20gb": {
+   "ok": false,
+   "lastOk": null
+  }
+ }
+}
