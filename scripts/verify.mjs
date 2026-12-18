@@ -15,14 +15,21 @@ const norm = s => s.normalize('NFKC').replace(/[,\s]/g, '');
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
 
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ locale: 'ja-JP', userAgent: 'Mozilla/5.0 (compatible; plan-price-checker)' });
+const ctx = await browser.newContext({ locale: 'ja-JP' });
 const pages = {};
 async function text(url) {
   if (url in pages) return pages[url];
   const page = await ctx.newPage();
   try {
-    await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
-    pages[url] = norm(await page.evaluate(() => document.body.innerText));
+    // 解析タグなどで通信が止まないサイトがあるので、表示できた時点から少し待つ
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.waitForLoadState('load', { timeout: 20000 }).catch(() => {});
+    await page.waitForTimeout(4000);
+    const t = norm(await page.evaluate(() => document.body.innerText));
+    pages[url] = t;
+    // 診断用：ページに載っている金額をログに出す（料金の更新作業にも使える）
+    const yen = [...new Set(t.match(/\d{3,5}円/g) || [])];
+    console.log(`[${url}] → ${page.url()} 「${(await page.title()).slice(0, 40)}」 ${t.length}文字\n   金額: ${yen.slice(0, 60).join(' ') || 'なし'}`);
   } catch (e) {
     console.error(`読み込み失敗: ${url} (${e.message.split('\n')[0]})`);
     pages[url] = null;
