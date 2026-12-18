@@ -6,6 +6,9 @@ on:
       urls:
         description: '調べるページのURL（スペース区切り）'
         required: true
+      links:
+        description: 'リンク一覧も出す (1/0)'
+        default: '1'
 
 jobs:
   explore:
@@ -20,3 +23,4 @@ jobs:
       - run: node scripts/explore.mjs $URLS
         env:
           URLS: ${{ inputs.urls }}
+          LINKS: ${{ inputs.links }}
