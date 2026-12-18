@@ -15,33 +15,27 @@
   },
   "ahamo-30gb": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "ahamo-110gb": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "au-unlimited": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "au-unlimited-manekatsu": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "povo-3gb": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "povo-30gb": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "uq-4gb": {
    "ok": false,
@@ -76,19 +70,16 @@
    "lastOk": null
   },
   "ymobile-5gb": {
-   "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "ok": true,
+   "lastOk": "2026-12-19"
   },
   "ymobile-30gb": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "ymobile-35gb": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "rakuten-3gb": {
    "ok": false,
@@ -104,63 +95,51 @@
   },
   "iijmio-2gb": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "iijmio-5gb": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "iijmio-10gb": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "iijmio-15gb": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "iijmio-25gb": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "iijmio-35gb": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "iijmio-55gb": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "mineo-5gb": {
-   "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "ok": true,
+   "lastOk": "2026-12-19"
   },
   "mineo-10gb": {
-   "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "ok": true,
+   "lastOk": "2026-12-19"
   },
   "mineo-20gb": {
-   "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "ok": true,
+   "lastOk": "2026-12-19"
   },
   "mineo-unlimited-slow": {
    "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "lastOk": null
   },
   "nihontsushin-20gb": {
-   "ok": false,
-   "lastOk": null,
-   "error": "ページを開けませんでした"
+   "ok": true,
+   "lastOk": "2026-12-19"
   },
   "nuro-3gb": {
    "ok": false,
