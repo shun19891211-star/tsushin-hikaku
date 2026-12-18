@@ -172,6 +172,26 @@
   "nihontsushin-50gb": {
    "ok": true,
    "lastOk": "2026-12-19"
+  },
+  "jcom-1gb": {
+   "ok": true,
+   "lastOk": "2026-12-19"
+  },
+  "jcom-5gb": {
+   "ok": true,
+   "lastOk": "2026-12-19"
+  },
+  "jcom-10gb": {
+   "ok": true,
+   "lastOk": "2026-12-19"
+  },
+  "jcom-20gb": {
+   "ok": true,
+   "lastOk": "2026-12-19"
+  },
+  "jcom-50gb": {
+   "ok": true,
+   "lastOk": "2026-12-19"
   }
  }
 }
