@@ -19,14 +19,14 @@ data/status.json … 公式ページとの照合結果（自動で更新され�
 ## 料金データの書き方
 
 ```json
-{"id":"ahamo-40gb","c":"ahamo","t":"大手","net":"ドコモ","n":"ahamo（〜40GB）","gb":40,"p":3135,"c5":0,"cf":1100,"k":false,"m":"5分かけ放題込み","u":"https://ahamo.com/plan/"}
+{"id":"ahamo-40gb","c":"ahamo","t":"サブブランド","net":"ドコモ","n":"ahamo（〜40GB）","gb":40,"p":3135,"c5":0,"cf":1100,"k":false,"m":"5分かけ放題込み","u":"https://ahamo.com/plan/"}
 ```
 
 | キー | 意味 |
 |---|---|
 | `id` | 一意のID。照合結果がこれに紐づくので、一度決めたら変えない |
 | `c` / `n` | 会社名 / プラン名 |
-| `t` | `大手` `格安SIM` `サブブランド` のどれか（ahamo・povo・LINEMO は `大手`） |
+| `t` | `大手` `格安SIM` `サブブランド` のどれか（ahamo・povo・LINEMO は `サブブランド`） |
 | `net` | 回線。複数なら `ドコモ/au` のように `/` 区切り |
 | `gb` | 月のデータ量。無制限は `999` |
 | `p` | 月額（税込・割引なし） |
@@ -44,6 +44,27 @@ PR で `data/` を変えると「データ検証」が形をチェックしま�
 1. リポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** にする
 2. **Actions** タブで「料金チェック」を **Run workflow** で一度手動実行する
 3. 公開URL（`https://<ユーザー名>.github.io/<リポジトリ名>/`）をスマホで開き、共有メニューから「ホーム画面に追加」
+
+## 管理者向けの統計（Google アナリティクス）
+
+どの会社がランキングに何位で表示されたか、どの会社の公式サイトがクリックされたかを、管理者だけが Google アナリティクス（GA4）で見られます。測定IDを入れるまでは何も送りません。
+
+送るイベント:
+
+| イベント名 | いつ | 中身 |
+|---|---|---|
+| `ranking_view` | ランキングが表示されたとき（条件を変えて2秒止まったら1回） | `need_gb` `call` `top_company` `results` |
+| `company_impression` | 上と同時に、表示された会社ごとに1回 | `company` `plan_name` `plan_type` `rank` `price` `need_gb` |
+| `official_click` | 公式サイトへのリンクを押したとき | `company` `plan_name` `rank` `place`（ranking / table） |
+
+利用者が入力した「いまの月額」は送りません。統計を有効にすると、画面の下に利用状況を集計している旨のお知らせが出ます。
+
+設定:
+
+1. https://analytics.google.com/ で GA4 のプロパティとウェブストリームを作り、測定ID（`G-` から始まる）を控える
+2. `index.html` の `const GA_ID = '';` に測定IDを入れて main に入れる
+3. GA4 の 管理 → カスタム定義 → カスタムディメンションを作成 で、イベントスコープの `company` `rank` `plan_name` `need_gb` `place` を登録する（登録した日以降のデータが集計できます）
+4. 見るとき: レポート → エンゲージメント → イベント → `company_impression` を開き、ディメンションを `company` に切り替える。順位別に見るなら「探索」で `company` × `rank` の表を作る
 
 ## 手元で動かす
 

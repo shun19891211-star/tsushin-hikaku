@@ -46,6 +46,11 @@ select,input[type=search]{width:100%}
 .row .n span{display:block;font-weight:400;font-size:13px;color:var(--sub)}
 .bar{height:22px;background:var(--con);position:relative}
 .bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar b{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--y);box-shadow:0 0 0 1px var(--ink)}
+.row .n a{color:inherit;text-decoration:none}
+.row .n a:hover{text-decoration:underline}
+.up{font-weight:700;background:var(--y);color:#111;padding:0 3px}
+input[type=number]{font:inherit;font-size:16px;min-height:44px;width:100%;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 12px;border-radius:0}
 .row:first-child .bar i{background:var(--ink)}
 .row .p{text-align:right;font:700 18px/1.2 "Hanken Grotesk",sans-serif}
 .row .p span{display:block;font:400 13px "Noto Sans JP",sans-serif;color:var(--sub)}
@@ -83,6 +88,11 @@ pre,.scroll{overflow-x:auto}
   <div class="wrap top">
     <form class="ctl" id="f">
       <div>
+        <label for="cur">いまの月額（任意）</label>
+        <input type="number" id="cur" inputmode="numeric" min="0" max="50000" step="1" placeholder="例：7480" aria-describedby="curh">
+        <p class="note" id="curh" style="margin-top:4px">入れると各プランとの差額がわかります。この端末の中だけに保存され、送信されません。</p>
+      </div>
+      <div>
         <label for="gb">毎月のデータ量</label>
         <div class="gbv" id="gbv">20<small>GB</small></div>
         <input type="range" id="gb" min="0" max="11" step="1" value="5" aria-describedby="gbv">
@@ -112,7 +122,7 @@ pre,.scroll{overflow-x:auto}
     <div>
       <div class="head">
         <h2 id="rh">各社の最安プラン</h2>
-        <span class="note">1社につき条件を満たす最安の1プラン（速度制限つき使い放題は除外）</span>
+        <span class="note">1社につき条件を満たす最安の1プラン（速度制限つき使い放題は除外）<br><strong id="curnote"></strong></span>
       </div>
       <div class="best" id="best"></div>
       <div class="rows" id="rank"></div>
@@ -138,6 +148,7 @@ pre,.scroll{overflow-x:auto}
       </table>
     </div>
     <p class="note" style="margin-top:14px">料金は毎日、各社の公式ページに同じ月額が載っているかを自動で確認しています。「要確認」は公式ページで見つからなかったプランです（改定・終了の可能性）。割引（光回線・家族・カード払いなど）は含みません。各社は頻繁に改定するため、契約前に必ず公式サイトで最新料金を確認してください。</p>
+    <p class="note" id="ganote" hidden style="margin-top:8px">このアプリは、サービス改善のため Google アナリティクスで利用状況（表示された会社と順位、公式サイトへのクリック、端末の種類など）を集計しています。入力した「いまの月額」は送信しません。</p>
 
   </div>
 </section>
@@ -145,6 +156,8 @@ pre,.scroll{overflow-x:auto}
 
 <script>
 {
+// 管理者向け統計：Google アナリティクス 4 の測定ID（G-から始まる）。空なら統計は送らない。
+const GA_ID = '';
 let data = [], status = {results:{}};
 const GBS = [1,3,5,10,15,20,30,40,50,70,100,999];
 const TYPES = ['大手','格安SIM','サブブランド'];
@@ -155,7 +168,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const yen = n => n.toLocaleString('ja-JP') + '円';
 const gbt = g => g >= 999 ? '無制限' : g + 'GB';
 
-let ui = {gb:5, call:'none', types:[...TYPES], nets:[...NETS], roll:false};
+let ui = {gb:5, call:'none', types:[...TYPES], nets:[...NETS], roll:false, cur:0};
 try { Object.assign(ui, JSON.parse(localStorage.getItem(UKEY) || '{}')); } catch (e) {}
 // 以前の「オンライン」など、今はない種類の保存値を取り除く
 ui.types = TYPES.filter(t => (ui.types || []).includes(t));
@@ -187,7 +200,7 @@ const netOk = x => ui.nets.some(n => x.net.split('/').includes(n));
 function draw() {
   const need = GBS[ui.gb];
   $('gbv').innerHTML = need >= 999 ? '無制限' : need + '<small>GB</small>';
-  $('gb').value = ui.gb; $('call').value = ui.call; $('roll').setAttribute('aria-pressed', ui.roll);
+  $('gb').value = ui.gb; $('call').value = ui.call; if (document.activeElement !== $('cur')) $('cur').value = ui.cur || ''; $('roll').setAttribute('aria-pressed', ui.roll);
   const callTxt = {none:'', short:'・5分かけ放題込み', full:'・かけ放題込み'}[ui.call] + (ui.roll ? '・繰り越しあり' : '');
   $('rh').textContent = `${gbt(need)}以上使えるプラン${callTxt}`;
   const best = {};
@@ -197,15 +210,19 @@ function draw() {
     if (!best[x.c] || c < best[x.c].cost) best[x.c] = {...x, cost:c};
   }
   const r = Object.values(best).sort((a, b) => a.cost - b.cost);
-  const max = Math.max(...r.map(x => x.cost), 1);
+  const cur = ui.cur > 0 ? ui.cur : 0;
+  const max = Math.max(...r.map(x => x.cost), cur, 1);
+  const diff = c => { const d = cur - c; return !cur ? `年 ${yen(c*12)}` : d > 0 ? `<span class="up">年 ${yen(d*12)} 安い</span>` : d < 0 ? `月 ${yen(-d)} 高い` : 'いまと同じ'; };
   if (!r.length) {
     $('best').style.display = 'none';
     $('rank').innerHTML = '<div class="empty">条件に合うプランがありません。データ量を減らすか、種類・回線を増やしてください。</div>';
   } else {
     const b = r[0];
     $('best').style.display = '';
-    $('best').innerHTML = `<span>最安は <strong>${esc(b.c)}</strong>「${esc(b.n)}」</span><b>${yen(b.cost)}<small style="font-size:16px">/月</small></b><span>年 ${yen(b.cost*12)}${r[1] ? `・2位より年 ${yen((r[1].cost-b.cost)*12)} お得` : ''}</span>`;
-    $('rank').innerHTML = r.map(x => `<div class="row"><div class="n">${esc(x.c)}<span>${esc(x.n)}・${gbt(x.gb)}${x.k ? '・繰り越しあり' : ''}${status.results[x.id] && !status.results[x.id].ok ? '・<em class="warn">要確認</em>' : ''}</span></div><div class="bar"><i style="width:${(x.cost/max*100).toFixed(1)}%"></i></div><div class="p">${yen(x.cost)}<span>年 ${yen(x.cost*12)}</span></div></div>`).join('');
+    $('best').innerHTML = `<span>最安は <strong>${esc(b.c)}</strong>「${esc(b.n)}」</span><b>${yen(b.cost)}<small style="font-size:16px">/月</small></b><span>${cur && cur > b.cost ? `いまより年 <strong>${yen((cur-b.cost)*12)}</strong> 安くなります` : cur ? 'いまの月額より安いプランはありません' : `年 ${yen(b.cost*12)}${r[1] ? `・2位より年 ${yen((r[1].cost-b.cost)*12)} お得` : ''}`}</span>`;
+    $('rank').innerHTML = r.map((x, i) => `<div class="row"><div class="n"><a href="${esc(x.u)}" target="_blank" rel="noopener" data-c="${esc(x.c)}" data-n="${esc(x.n)}" data-r="${i+1}">${esc(x.c)}</a><span>${esc(x.n)}・${gbt(x.gb)}${x.k ? '・繰り越しあり' : ''}${status.results[x.id] && !status.results[x.id].ok ? '・<em class="warn">要確認</em>' : ''}</span></div><div class="bar"><i style="width:${(x.cost/max*100).toFixed(1)}%"></i>${cur ? `<b style="left:${(cur/max*100).toFixed(1)}%" title="いまの月額"></b>` : ''}</div><div class="p">${yen(x.cost)}<span>${diff(x.cost)}</span></div></div>`).join('');
+    $('curnote').textContent = cur ? `黄色の線＝いまの月額 ${yen(cur)}` : '';
+    stat(r);
   }
   table();
   save();
@@ -218,19 +235,52 @@ function table() {
   let rows = data.filter(x => !q || (x.c + x.n + x.net + x.t).toLowerCase().includes(q));
   rows = rows.slice().sort(s === 'p' ? (a, b) => a.p - b.p : s === 'gb' ? (a, b) => b.gb - a.gb || a.p - b.p : (a, b) => a.c.localeCompare(b.c, 'ja') || a.p - b.p);
   const callCell = x => x.c5 === 0 && x.cf === 0 ? '通話無料' : x.c5 === 0 ? '5分込み' : (x.c5 != null ? '5分 +' + yen(x.c5) : '');
-  $('tb').innerHTML = rows.map(x => `<tr><td><strong>${esc(x.c)}</strong> <span class="tag">${esc(x.t)}</span></td><td><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a></td><td>${gbt(x.gb)}</td><td>${x.k ? 'あり' : 'なし'}</td><td class="num">${yen(x.p)}</td><td>${esc(x.net)}</td><td>${esc(callCell(x))}</td><td>${esc(x.m || '')}</td><td>${chk(x)}</td></tr>`).join('');
+  $('tb').innerHTML = rows.map(x => `<tr><td><strong>${esc(x.c)}</strong> <span class="tag">${esc(x.t)}</span></td><td><a href="${esc(x.u)}" target="_blank" rel="noopener" data-c="${esc(x.c)}" data-n="${esc(x.n)}">${esc(x.n)}</a></td><td>${gbt(x.gb)}</td><td>${x.k ? 'あり' : 'なし'}</td><td class="num">${yen(x.p)}</td><td>${esc(x.net)}</td><td>${esc(callCell(x))}</td><td>${esc(x.m || '')}</td><td>${chk(x)}</td></tr>`).join('');
   tableRows = rows.map(x => ({'会社':x.c,'種類':x.t,'プラン':x.n,'データ':gbt(x.gb),'繰り越し':x.k ? 'あり' : 'なし','月額(税込)':yen(x.p),'回線':x.net,'通話':callCell(x),'メモ':x.m||'','確認日':chkTxt(x),'公式サイト':x.u}));
 }
 let tableRows = [];
 addEventListener('claude:export', e => e.detail.setRows('#list', tableRows));
 
 $('gb').addEventListener('input', e => { ui.gb = +e.target.value; draw(); });
+$('cur').addEventListener('input', e => { const v = Math.round(+e.target.value); ui.cur = v > 0 && v < 100000 ? v : 0; draw(); });
 $('roll').addEventListener('click', () => { ui.roll = !ui.roll; draw(); });
 $('call').addEventListener('change', e => { ui.call = e.target.value; draw(); });
 $('q').addEventListener('input', table);
 $('sort').addEventListener('change', table);
 $('f').addEventListener('submit', e => e.preventDefault());
 
+// ---- 統計（管理者だけが Google アナリティクスで見る）----
+// 送るのは「表示された会社と順位」と「公式サイトへのクリック」だけ。いまの月額は送らない。
+const gaOn = GA_ID && location.protocol === 'https:' && !/claude|localhost/.test(location.hostname);
+if (gaOn) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', GA_ID, { anonymize_ip: true });
+  const sc = document.createElement('script');
+  sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+  document.head.append(sc);
+  $('ganote').hidden = false;
+}
+const send = (name, p) => { if (gaOn) try { gtag('event', name, p); } catch (e) {} };
+let statTimer, lastKey = '';
+// 条件を動かしている途中は数えず、2秒止まった表示だけを1回数える
+function stat(r) {
+  if (!gaOn) return;
+  clearTimeout(statTimer);
+  statTimer = setTimeout(() => {
+    const key = r.map(x => x.id).join(',') + '|' + ui.gb + ui.call;
+    if (key === lastKey) return;
+    lastKey = key;
+    const need = gbt(GBS[ui.gb]), call = ui.call;
+    send('ranking_view', { need_gb: need, call, top_company: r[0]?.c || '', results: r.length });
+    r.forEach((x, i) => send('company_impression', { company: x.c, plan_name: x.n, plan_type: x.t, rank: i + 1, price: x.cost, need_gb: need }));
+  }, 2000);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-c]');
+  if (a) send('official_click', { company: a.dataset.c, plan_name: a.dataset.n, rank: +a.dataset.r || 0, place: a.dataset.r ? 'ranking' : 'table' });
+});
 const ok = x => status.results[x.id];
 const load = async () => {
   try {
