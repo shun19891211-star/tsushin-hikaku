@@ -14,6 +14,8 @@ try { prev = JSON.parse(await readFile(new URL('data/status.json', root), 'utf8'
 const norm = s => s.normalize('NFKC').replace(/[,\s]/g, '');
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
 
+// 料金を画像で載せているサイトがあるので、画像の代替テキストも含める
+const PAGE_TEXT = () => document.body.innerText + '\n' + [...document.querySelectorAll('img[alt],[aria-label]')].map(e => e.alt || e.getAttribute('aria-label')).filter(Boolean).join('\n');
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ locale: 'ja-JP' });
 const pages = {};
@@ -25,7 +27,7 @@ async function text(url) {
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForLoadState('load', { timeout: 20000 }).catch(() => {});
     await page.waitForTimeout(4000);
-    const t = norm(await page.evaluate(() => document.body.innerText));
+    const t = norm(await page.evaluate(PAGE_TEXT));
     pages[url] = t;
     // 診断用：ページに載っている金額をログに出す（料金の更新作業にも使える）
     const yen = [...new Set(t.match(/\d{3,5}円/g) || [])];
