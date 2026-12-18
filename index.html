@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>スマホ料金プラン比較</title>
-<meta name="claude:search" content="日本の大手キャリア、オンライン専用プラン、サブブランド、格安SIMの月額料金を比べるスマホ向けアプリ。使うデータ量と通話の量を選ぶと各社の最安プランが安い順の横棒グラフで並び、年額、回線、公式サイト、公式ページとの照合日も確認できる。ホーム画面に追加できる料金比較・プラン診断アプリ。">
+<meta name="claude:search" content="日本の大手キャリア、格安SIM、サブブランドの月額料金を比べるスマホ向けアプリ。使うデータ量と通話の量を選ぶと各社の最安プランが安い順の横棒グラフで並び、年額、回線、データ繰り越しの有無、公式サイト、公式ページとの照合日も確認できる。ホーム画面に追加できる料金比較・プラン診断アプリ。">
 <meta name="theme-color" content="#111111">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -74,7 +74,7 @@ pre,.scroll{overflow-x:auto}
 <header class="band" style="padding-block:24px">
   <div class="wrap">
     <h1>スマホ料金プラン比較</h1>
-    <p class="note">大手キャリア・オンライン専用・サブブランド・格安SIMの月額（税込）を、使い方に合わせて安い順に表示します。<span id="asof"></span></p>
+    <p class="note">大手キャリア・格安SIM・サブブランドの月額（税込）を、使い方に合わせて安い順に表示します。<span id="asof"></span></p>
   </div>
 </header>
 
@@ -103,6 +103,10 @@ pre,.scroll{overflow-x:auto}
         <legend>回線</legend>
         <div class="chips" id="nets"></div>
       </fieldset>
+      <fieldset>
+        <legend>データ繰り越し</legend>
+        <div class="chips"><button type="button" id="roll" aria-pressed="false">繰り越しありのみ</button></div>
+      </fieldset>
     </form>
 
     <div>
@@ -129,7 +133,7 @@ pre,.scroll{overflow-x:auto}
     </div>
     <div class="scroll">
       <table class="stack" id="list">
-        <thead><tr><th>会社</th><th>プラン</th><th>データ</th><th>月額</th><th>回線</th><th>通話</th><th>メモ</th><th>確認日</th></tr></thead>
+        <thead><tr><th>会社</th><th>プラン</th><th>データ</th><th>繰り越し</th><th>月額</th><th>回線</th><th>通話</th><th>メモ</th><th>確認日</th></tr></thead>
         <tbody id="tb"></tbody>
       </table>
     </div>
@@ -143,7 +147,7 @@ pre,.scroll{overflow-x:auto}
 {
 let data = [], status = {results:{}};
 const GBS = [1,3,5,10,15,20,30,40,50,70,100,999];
-const TYPES = ['大手','オンライン','サブブランド','格安SIM'];
+const TYPES = ['大手','格安SIM','サブブランド'];
 const NETS = ['ドコモ','au','ソフトバンク','楽天'];
 const UKEY = 'tsushin-ui-v1';
 const $ = i => document.getElementById(i);
@@ -151,8 +155,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const yen = n => n.toLocaleString('ja-JP') + '円';
 const gbt = g => g >= 999 ? '無制限' : g + 'GB';
 
-let ui = {gb:5, call:'none', types:[...TYPES], nets:[...NETS]};
+let ui = {gb:5, call:'none', types:[...TYPES], nets:[...NETS], roll:false};
 try { Object.assign(ui, JSON.parse(localStorage.getItem(UKEY) || '{}')); } catch (e) {}
+// 以前の「オンライン」など、今はない種類の保存値を取り除く
+ui.types = TYPES.filter(t => (ui.types || []).includes(t));
+if (!ui.types.length) ui.types = [...TYPES];
 const save = () => { try { localStorage.setItem(UKEY, JSON.stringify(ui)); } catch (e) {} };
 
 
@@ -180,12 +187,12 @@ const netOk = x => ui.nets.some(n => x.net.split('/').includes(n));
 function draw() {
   const need = GBS[ui.gb];
   $('gbv').innerHTML = need >= 999 ? '無制限' : need + '<small>GB</small>';
-  $('gb').value = ui.gb; $('call').value = ui.call;
-  const callTxt = {none:'', short:'・5分かけ放題込み', full:'・かけ放題込み'}[ui.call];
+  $('gb').value = ui.gb; $('call').value = ui.call; $('roll').setAttribute('aria-pressed', ui.roll);
+  const callTxt = {none:'', short:'・5分かけ放題込み', full:'・かけ放題込み'}[ui.call] + (ui.roll ? '・繰り越しあり' : '');
   $('rh').textContent = `${gbt(need)}以上使えるプラン${callTxt}`;
   const best = {};
   for (const x of data) {
-    if (x.slow || x.gb < need || !ui.types.includes(x.t) || !netOk(x)) continue;
+    if (x.slow || x.gb < need || !ui.types.includes(x.t) || !netOk(x) || (ui.roll && !x.k)) continue;
     const c = cost(x, ui.call); if (c == null) continue;
     if (!best[x.c] || c < best[x.c].cost) best[x.c] = {...x, cost:c};
   }
@@ -198,7 +205,7 @@ function draw() {
     const b = r[0];
     $('best').style.display = '';
     $('best').innerHTML = `<span>最安は <strong>${esc(b.c)}</strong>「${esc(b.n)}」</span><b>${yen(b.cost)}<small style="font-size:16px">/月</small></b><span>年 ${yen(b.cost*12)}${r[1] ? `・2位より年 ${yen((r[1].cost-b.cost)*12)} お得` : ''}</span>`;
-    $('rank').innerHTML = r.map(x => `<div class="row"><div class="n">${esc(x.c)}<span>${esc(x.n)}・${gbt(x.gb)}${status.results[x.id] && !status.results[x.id].ok ? '・<em class="warn">要確認</em>' : ''}</span></div><div class="bar"><i style="width:${(x.cost/max*100).toFixed(1)}%"></i></div><div class="p">${yen(x.cost)}<span>年 ${yen(x.cost*12)}</span></div></div>`).join('');
+    $('rank').innerHTML = r.map(x => `<div class="row"><div class="n">${esc(x.c)}<span>${esc(x.n)}・${gbt(x.gb)}${x.k ? '・繰り越しあり' : ''}${status.results[x.id] && !status.results[x.id].ok ? '・<em class="warn">要確認</em>' : ''}</span></div><div class="bar"><i style="width:${(x.cost/max*100).toFixed(1)}%"></i></div><div class="p">${yen(x.cost)}<span>年 ${yen(x.cost*12)}</span></div></div>`).join('');
   }
   table();
   save();
@@ -211,13 +218,14 @@ function table() {
   let rows = data.filter(x => !q || (x.c + x.n + x.net + x.t).toLowerCase().includes(q));
   rows = rows.slice().sort(s === 'p' ? (a, b) => a.p - b.p : s === 'gb' ? (a, b) => b.gb - a.gb || a.p - b.p : (a, b) => a.c.localeCompare(b.c, 'ja') || a.p - b.p);
   const callCell = x => x.c5 === 0 && x.cf === 0 ? '通話無料' : x.c5 === 0 ? '5分込み' : (x.c5 != null ? '5分 +' + yen(x.c5) : '');
-  $('tb').innerHTML = rows.map(x => `<tr><td><strong>${esc(x.c)}</strong> <span class="tag">${esc(x.t)}</span></td><td><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a></td><td>${gbt(x.gb)}</td><td class="num">${yen(x.p)}</td><td>${esc(x.net)}</td><td>${esc(callCell(x))}</td><td>${esc(x.m || '')}</td><td>${chk(x)}</td></tr>`).join('');
-  tableRows = rows.map(x => ({'会社':x.c,'種類':x.t,'プラン':x.n,'データ':gbt(x.gb),'月額(税込)':yen(x.p),'回線':x.net,'通話':callCell(x),'メモ':x.m||'','確認日':chkTxt(x),'公式サイト':x.u}));
+  $('tb').innerHTML = rows.map(x => `<tr><td><strong>${esc(x.c)}</strong> <span class="tag">${esc(x.t)}</span></td><td><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a></td><td>${gbt(x.gb)}</td><td>${x.k ? 'あり' : 'なし'}</td><td class="num">${yen(x.p)}</td><td>${esc(x.net)}</td><td>${esc(callCell(x))}</td><td>${esc(x.m || '')}</td><td>${chk(x)}</td></tr>`).join('');
+  tableRows = rows.map(x => ({'会社':x.c,'種類':x.t,'プラン':x.n,'データ':gbt(x.gb),'繰り越し':x.k ? 'あり' : 'なし','月額(税込)':yen(x.p),'回線':x.net,'通話':callCell(x),'メモ':x.m||'','確認日':chkTxt(x),'公式サイト':x.u}));
 }
 let tableRows = [];
 addEventListener('claude:export', e => e.detail.setRows('#list', tableRows));
 
 $('gb').addEventListener('input', e => { ui.gb = +e.target.value; draw(); });
+$('roll').addEventListener('click', () => { ui.roll = !ui.roll; draw(); });
 $('call').addEventListener('change', e => { ui.call = e.target.value; draw(); });
 $('q').addEventListener('input', table);
 $('sort').addEventListener('change', table);

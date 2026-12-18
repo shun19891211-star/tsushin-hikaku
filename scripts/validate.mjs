@@ -2,7 +2,7 @@
 import { readFile } from 'node:fs/promises';
 
 const plans = JSON.parse(await readFile(new URL('../data/plans.json', import.meta.url), 'utf8'));
-const TYPES = ['大手', 'オンライン', 'サブブランド', '格安SIM'];
+const TYPES = ['大手', '格安SIM', 'サブブランド'];
 const errs = [], ids = new Set();
 const num = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 if (!Array.isArray(plans)) errs.push('配列ではありません');
@@ -16,6 +16,7 @@ for (const [i, x] of plans.entries()) {
   if (!num(x.gb)) errs.push(`${at}: gb が数値ではありません（無制限は 999）`);
   if (!num(x.p) || x.p > 30000) errs.push(`${at}: p（月額）がおかしい値です`);
   for (const k of ['c5', 'cf']) if (x[k] != null && !num(x[k])) errs.push(`${at}: ${k} は数値か null`);
+  if (typeof x.k !== 'boolean') errs.push(`${at}: k（繰り越し）は true か false`);
   for (const k of ['u', 'v']) if (x[k] != null && !/^https:\/\//.test(x[k])) errs.push(`${at}: ${k} は https:// で始まる URL`);
 }
 if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
