@@ -9,6 +9,9 @@ on:
       links:
         description: 'リンク一覧も出す (1/0)'
         default: '1'
+      full:
+        description: '本文をすべて出す (1/0)'
+        default: '0'
 
 jobs:
   explore:
@@ -24,3 +27,4 @@ jobs:
         env:
           URLS: ${{ inputs.urls }}
           LINKS: ${{ inputs.links }}
+          FULL: ${{ inputs.full }}
