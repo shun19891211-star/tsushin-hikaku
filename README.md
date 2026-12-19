@@ -47,15 +47,16 @@ PR で `data/` を変えると「データ検証」が形をチェックしま�
 
 ## 管理者向けの統計（Google アナリティクス）
 
-どの会社がランキングに何位で表示されたか、どの会社の公式サイトがクリックされたかを、管理者だけが Google アナリティクス（GA4）で見られます。測定IDを入れるまでは何も送りません。
+どの会社が選ばれたか、どの会社がランキングに何位で表示されたか、どの会社の公式サイトがクリックされたかを、管理者だけが Google アナリティクス（GA4）で見られます。測定IDを入れるまでは何も送りません。
 
 送るイベント:
 
 | イベント名 | いつ | 中身 |
 |---|---|---|
-| `ranking_view` | ランキングが表示されたとき（条件を変えて2秒止まったら1回） | `need_gb` `call` `top_company` `results` |
+| `carrier_select` | 「会社から探す」で会社を選んだとき | `company` |
+| `ranking_view` | 「条件で比べる」でランキングが表示されたとき（条件を変えて2秒止まったら1回） | `need_gb` `call` `top_company` `results` |
 | `company_impression` | 上と同時に、表示された会社ごとに1回 | `company` `plan_name` `plan_type` `rank` `price` `need_gb` |
-| `official_click` | 公式サイトへのリンクを押したとき | `company` `plan_name` `rank` `place`（ranking / table） |
+| `official_click` | 公式サイトへのリンクを押したとき | `company` `plan_name` `rank` `place`（company / ranking / table） |
 
 利用者が入力した「いまの月額」は送りません。統計を有効にすると、画面の下に利用状況を集計している旨のお知らせが出ます。
 
