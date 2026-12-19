@@ -62,7 +62,7 @@ PR で `data/` を変えると「データ検証」が形をチェックしま�
 設定:
 
 1. https://analytics.google.com/ で GA4 のプロパティとウェブストリームを作り、測定ID（`G-` から始まる）を控える
-2. `index.html` の `const GA_ID = '';` に測定IDを入れて main に入れる
+2. `index.html` の `const GA_ID` に測定IDを入れて main に入れる（設定済み: G-452JV6RGQQ）
 3. GA4 の 管理 → カスタム定義 → カスタムディメンションを作成 で、イベントスコープの `company` `rank` `plan_name` `need_gb` `place` を登録する（登録した日以降のデータが集計できます）
 4. 見るとき: レポート → エンゲージメント → イベント → `company_impression` を開き、ディメンションを `company` に切り替える。順位別に見るなら「探索」で `company` × `rank` の表を作る
 
