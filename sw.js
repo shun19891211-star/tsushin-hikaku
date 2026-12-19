@@ -1,5 +1,5 @@
 // オフラインでも開けるようにする。
-// 画面はキャッシュ優先、料金データはネット優先（取れなければ前回分）。
+// 画面もデータもネット優先（更新がすぐ届く）。通信できないときだけ前回保存した分を使う。
 const V = 'tsushin-__BUILD__';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png'];
 
@@ -12,13 +12,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.includes('/data/')) {
-    e.respondWith(fetch(e.request).then(r => {
-      const copy = r.clone();
-      caches.open(V).then(c => c.put(e.request, copy));
-      return r;
-    }).catch(() => caches.match(e.request)));
-  } else {
-    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
-  }
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => {
+    if (r.ok) { const copy = r.clone(); caches.open(V).then(c => c.put(e.request, copy)); }
+    return r;
+  }).catch(() => caches.match(e.request, { ignoreSearch: true })));
 });
