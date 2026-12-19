@@ -46,6 +46,7 @@ select,input[type=search]{width:100%}
 .row .n span{display:block;font-weight:400;font-size:13px;color:var(--sub)}
 .bar{height:22px;background:var(--con);position:relative}
 .bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.p small,td small{display:block;font:400 13px "Noto Sans JP",sans-serif;color:var(--sub)}
 .bar b{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--y);box-shadow:0 0 0 1px var(--ink)}
 .row .n a{color:inherit;text-decoration:none}
 .row .n a:hover{text-decoration:underline}
@@ -79,7 +80,7 @@ pre,.scroll{overflow-x:auto}
 <header class="band" style="padding-block:24px">
   <div class="wrap">
     <h1>スマホ料金プラン比較</h1>
-    <p class="note">大手キャリア・格安SIM・サブブランドの月額（税込）を、使い方に合わせて安い順に表示します。<span id="asof"></span></p>
+    <p class="note">大手キャリア・格安SIM・サブブランドの月額を、使い方に合わせて安い順に表示します。<span id="asof"></span></p>
   </div>
 </header>
 
@@ -88,10 +89,14 @@ pre,.scroll{overflow-x:auto}
   <div class="wrap top">
     <form class="ctl" id="f">
       <div>
-        <label for="cur">いまの月額（任意）</label>
+        <label for="cur">いまの月額（<span id="curtax">税込</span>・任意）</label>
         <input type="number" id="cur" inputmode="numeric" min="0" max="50000" step="1" placeholder="例：7480" aria-describedby="curh">
         <p class="note" id="curh" style="margin-top:4px">入れると各プランとの差額がわかります。この端末の中だけに保存され、送信されません。</p>
       </div>
+      <fieldset>
+        <legend>金額の表示</legend>
+        <div class="chips" id="tax"><button type="button" data-v="0">税込</button><button type="button" data-v="1">税抜</button></div>
+      </fieldset>
       <div>
         <label for="gb">毎月のデータ量</label>
         <div class="gbv" id="gbv">20<small>GB</small></div>
@@ -143,7 +148,7 @@ pre,.scroll{overflow-x:auto}
     </div>
     <div class="scroll">
       <table class="stack" id="list">
-        <thead><tr><th>会社</th><th>プラン</th><th>データ</th><th>繰り越し</th><th>月額</th><th>回線</th><th>通話</th><th>メモ</th><th>確認日</th></tr></thead>
+        <thead><tr><th>会社</th><th>プラン</th><th>データ</th><th>繰り越し</th><th id="thp">月額</th><th>回線</th><th>通話</th><th>メモ</th><th>確認日</th></tr></thead>
         <tbody id="tb"></tbody>
       </table>
     </div>
@@ -166,9 +171,13 @@ const UKEY = 'tsushin-ui-v1';
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const yen = n => n.toLocaleString('ja-JP') + '円';
+// 税抜：各社の税抜価格（税込 = 税抜×1.1 の端数切り捨て）に戻す
+const ex = v => Math.ceil(Math.round(v / 1.1 * 1000) / 1000);
+const P = v => ui.tax ? ex(v) : v;
+const inc = v => ui.tax ? `<small>（税込${yen(v)}）</small>` : '';
 const gbt = g => g >= 999 ? '無制限' : g + 'GB';
 
-let ui = {gb:5, call:'none', types:[...TYPES], nets:[...NETS], roll:false, cur:0};
+let ui = {gb:5, call:'none', types:[...TYPES], nets:[...NETS], roll:false, cur:0, tax:false};
 try { Object.assign(ui, JSON.parse(localStorage.getItem(UKEY) || '{}')); } catch (e) {}
 // 以前の「オンライン」など、今はない種類の保存値を取り除く
 ui.types = TYPES.filter(t => (ui.types || []).includes(t));
@@ -200,6 +209,9 @@ const netOk = x => ui.nets.some(n => x.net.split('/').includes(n));
 function draw() {
   const need = GBS[ui.gb];
   $('gbv').innerHTML = need >= 999 ? '無制限' : need + '<small>GB</small>';
+  $('tax').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.v === '1') === !!ui.tax));
+  $('curtax').textContent = $('thp').textContent = ui.tax ? '税抜' : '税込';
+  $('thp').textContent = '月額（' + $('thp').textContent + '）';
   $('gb').value = ui.gb; $('call').value = ui.call; if (document.activeElement !== $('cur')) $('cur').value = ui.cur || ''; $('roll').setAttribute('aria-pressed', ui.roll);
   const callTxt = {none:'', short:'・5分かけ放題込み', full:'・かけ放題込み'}[ui.call] + (ui.roll ? '・繰り越しあり' : '');
   $('rh').textContent = `${gbt(need)}以上使えるプラン${callTxt}`;
@@ -211,7 +223,7 @@ function draw() {
   }
   const r = Object.values(best).sort((a, b) => a.cost - b.cost);
   const cur = ui.cur > 0 ? ui.cur : 0;
-  const max = Math.max(...r.map(x => x.cost), cur, 1);
+  const max = Math.max(...r.map(x => P(x.cost)), cur, 1);
   const diff = c => { const d = cur - c; return !cur ? `年 ${yen(c*12)}` : d > 0 ? `<span class="up">年 ${yen(d*12)} 安い</span>` : d < 0 ? `月 ${yen(-d)} 高い` : 'いまと同じ'; };
   if (!r.length) {
     $('best').style.display = 'none';
@@ -219,8 +231,8 @@ function draw() {
   } else {
     const b = r[0];
     $('best').style.display = '';
-    $('best').innerHTML = `<span>最安は <strong>${esc(b.c)}</strong>「${esc(b.n)}」</span><b>${yen(b.cost)}<small style="font-size:16px">/月</small></b><span>${cur && cur > b.cost ? `いまより年 <strong>${yen((cur-b.cost)*12)}</strong> 安くなります` : cur ? 'いまの月額より安いプランはありません' : `年 ${yen(b.cost*12)}${r[1] ? `・2位より年 ${yen((r[1].cost-b.cost)*12)} お得` : ''}`}</span>`;
-    $('rank').innerHTML = r.map((x, i) => `<div class="row"><div class="n"><a href="${esc(x.u)}" target="_blank" rel="noopener" data-c="${esc(x.c)}" data-n="${esc(x.n)}" data-r="${i+1}">${esc(x.c)}</a><span>${esc(x.n)}・${gbt(x.gb)}${x.k ? '・繰り越しあり' : ''}${status.results[x.id] && !status.results[x.id].ok ? '・<em class="warn">要確認</em>' : ''}</span></div><div class="bar"><i style="width:${(x.cost/max*100).toFixed(1)}%"></i>${cur ? `<b style="left:${(cur/max*100).toFixed(1)}%" title="いまの月額"></b>` : ''}</div><div class="p">${yen(x.cost)}<span>${diff(x.cost)}</span></div></div>`).join('');
+    $('best').innerHTML = `<span>最安は <strong>${esc(b.c)}</strong>「${esc(b.n)}」</span><b>${yen(P(b.cost))}<small style="font-size:16px">/月${ui.tax ? `（税込${yen(b.cost)}）` : ''}</small></b><span>${cur && cur > P(b.cost) ? `いまより年 <strong>${yen((cur-P(b.cost))*12)}</strong> 安くなります` : cur ? 'いまの月額より安いプランはありません' : `年 ${yen(P(b.cost)*12)}${r[1] ? `・2位より年 ${yen((P(r[1].cost)-P(b.cost))*12)} お得` : ''}`}</span>`;
+    $('rank').innerHTML = r.map((x, i) => `<div class="row"><div class="n"><a href="${esc(x.u)}" target="_blank" rel="noopener" data-c="${esc(x.c)}" data-n="${esc(x.n)}" data-r="${i+1}">${esc(x.c)}</a><span>${esc(x.n)}・${gbt(x.gb)}${x.k ? '・繰り越しあり' : ''}${status.results[x.id] && !status.results[x.id].ok ? '・<em class="warn">要確認</em>' : ''}</span></div><div class="bar"><i style="width:${(P(x.cost)/max*100).toFixed(1)}%"></i>${cur ? `<b style="left:${(cur/max*100).toFixed(1)}%" title="いまの月額"></b>` : ''}</div><div class="p">${yen(P(x.cost))}${inc(x.cost)}<span>${diff(P(x.cost))}</span></div></div>`).join('');
     $('curnote').textContent = cur ? `黄色の線＝いまの月額 ${yen(cur)}` : '';
     stat(r);
   }
@@ -234,15 +246,22 @@ function table() {
   const q = $('q').value.trim().toLowerCase(), s = $('sort').value;
   let rows = data.filter(x => !q || (x.c + x.n + x.net + x.t).toLowerCase().includes(q));
   rows = rows.slice().sort(s === 'p' ? (a, b) => a.p - b.p : s === 'gb' ? (a, b) => b.gb - a.gb || a.p - b.p : (a, b) => a.c.localeCompare(b.c, 'ja') || a.p - b.p);
-  const callCell = x => x.c5 === 0 && x.cf === 0 ? '通話無料' : x.c5 === 0 ? '5分込み' : (x.c5 != null ? '5分 +' + yen(x.c5) : '');
-  $('tb').innerHTML = rows.map(x => `<tr><td><strong>${esc(x.c)}</strong> <span class="tag">${esc(x.t)}</span></td><td><a href="${esc(x.u)}" target="_blank" rel="noopener" data-c="${esc(x.c)}" data-n="${esc(x.n)}">${esc(x.n)}</a></td><td>${gbt(x.gb)}</td><td>${x.k ? 'あり' : 'なし'}</td><td class="num">${yen(x.p)}</td><td>${esc(x.net)}</td><td>${esc(callCell(x))}</td><td>${esc(x.m || '')}</td><td>${chk(x)}</td></tr>`).join('');
-  tableRows = rows.map(x => ({'会社':x.c,'種類':x.t,'プラン':x.n,'データ':gbt(x.gb),'繰り越し':x.k ? 'あり' : 'なし','月額(税込)':yen(x.p),'回線':x.net,'通話':callCell(x),'メモ':x.m||'','確認日':chkTxt(x),'公式サイト':x.u}));
+  const callCell = x => x.c5 === 0 && x.cf === 0 ? '通話無料' : x.c5 === 0 ? '5分込み' : (x.c5 != null ? '5分 +' + yen(P(x.c5)) : '');
+  $('tb').innerHTML = rows.map(x => `<tr><td><strong>${esc(x.c)}</strong> <span class="tag">${esc(x.t)}</span></td><td><a href="${esc(x.u)}" target="_blank" rel="noopener" data-c="${esc(x.c)}" data-n="${esc(x.n)}">${esc(x.n)}</a></td><td>${gbt(x.gb)}</td><td>${x.k ? 'あり' : 'なし'}</td><td class="num">${yen(P(x.p))}${inc(x.p)}</td><td>${esc(x.net)}</td><td>${esc(callCell(x))}</td><td>${esc(x.m || '')}</td><td>${chk(x)}</td></tr>`).join('');
+  tableRows = rows.map(x => ({'会社':x.c,'種類':x.t,'プラン':x.n,'データ':gbt(x.gb),'繰り越し':x.k ? 'あり' : 'なし','月額(税込)':yen(x.p),'月額(税抜)':yen(ex(x.p)),'回線':x.net,'通話':callCell(x),'メモ':x.m||'','確認日':chkTxt(x),'公式サイト':x.u}));
 }
 let tableRows = [];
 addEventListener('claude:export', e => e.detail.setRows('#list', tableRows));
 
 $('gb').addEventListener('input', e => { ui.gb = +e.target.value; draw(); });
 $('cur').addEventListener('input', e => { const v = Math.round(+e.target.value); ui.cur = v > 0 && v < 100000 ? v : 0; draw(); });
+$('tax').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const t = b.dataset.v === '1'; if (t === !!ui.tax) return;
+  // 入力済みの「いまの月額」も同じ基準に直す
+  if (ui.cur) ui.cur = t ? ex(ui.cur) : Math.floor(ui.cur * 1.1);
+  ui.tax = t; $('cur').value = ui.cur || ''; draw();
+});
 $('roll').addEventListener('click', () => { ui.roll = !ui.roll; draw(); });
 $('call').addEventListener('change', e => { ui.call = e.target.value; draw(); });
 $('q').addEventListener('input', table);
