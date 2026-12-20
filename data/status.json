@@ -42,12 +42,20 @@
    "lastOk": "2026-12-20"
   },
   "povo-3gb": {
-   "ok": false,
-   "lastOk": null
+   "ok": true,
+   "lastOk": "2026-12-20"
+  },
+  "povo-5gb": {
+   "ok": true,
+   "lastOk": "2026-12-20"
   },
   "povo-30gb": {
-   "ok": false,
-   "lastOk": null
+   "ok": true,
+   "lastOk": "2026-12-20"
+  },
+  "povo-360gb-year": {
+   "ok": true,
+   "lastOk": "2026-12-20"
   },
   "uq-4gb": {
    "ok": true,
