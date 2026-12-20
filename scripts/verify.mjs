@@ -43,10 +43,12 @@ const results = {}, bad = [];
 for (const x of plans) {
   const url = x.v || x.u; // v: 料金が載っている別ページがあればそちら
   const t = await text(url);
-  const ok = t != null && t.includes(`${x.p}円`);
+  // vt: 月額以外の文字で照合したいとき（例：公式ページが割引後の金額しか大きく載せていない）
+  const want = x.vt ? norm(x.vt) : `${x.p}円`;
+  const ok = t != null && t.includes(want);
   const was = prev.results[x.id] || {};
   results[x.id] = { ok, lastOk: ok ? today : (was.lastOk || null), error: t == null ? 'ページを開けませんでした' : undefined };
-  if (!ok) bad.push({ x, url, reason: t == null ? 'ページを開けませんでした' : `「${x.p.toLocaleString('ja-JP')}円」がページに見つかりません` });
+  if (!ok) bad.push({ x, url, reason: t == null ? 'ページを開けませんでした' : (x.vt ? `「${x.vt}」がページに見つかりません` : `「${x.p.toLocaleString('ja-JP')}円」がページに見つかりません`) });
   console.log(`${ok ? 'OK ' : 'NG '} ${x.c} ${x.n} ${x.p}円`);
 }
 await browser.close();

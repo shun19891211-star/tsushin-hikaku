@@ -17,6 +17,8 @@ for (const [i, x] of plans.entries()) {
   if (!num(x.p) || x.p > 30000) errs.push(`${at}: p（月額）がおかしい値です`);
   for (const k of ['c5', 'cf']) if (x[k] != null && !num(x[k])) errs.push(`${at}: ${k} は数値か null`);
   if (typeof x.k !== 'boolean') errs.push(`${at}: k（繰り越し）は true か false`);
+  if (x.old != null && typeof x.old !== 'boolean') errs.push(`${at}: old（受付終了）は true か false`);
+  for (const k of ['end', 'vt']) if (x[k] != null && (typeof x[k] !== 'string' || !x[k])) errs.push(`${at}: ${k} は文字列`);
   for (const k of ['u', 'v']) if (x[k] != null && !/^https:\/\//.test(x[k])) errs.push(`${at}: ${k} は https:// で始まる URL`);
 }
 if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
