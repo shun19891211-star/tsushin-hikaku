@@ -192,6 +192,46 @@
   "jcom-50gb": {
    "ok": true,
    "lastOk": "2026-12-20"
+  },
+  "docomo-old-eximo-1gb": {
+   "ok": true,
+   "lastOk": "2026-12-20"
+  },
+  "docomo-old-eximo-3gb": {
+   "ok": true,
+   "lastOk": "2026-12-20"
+  },
+  "docomo-old-eximo-unlimited": {
+   "ok": true,
+   "lastOk": "2026-12-20"
+  },
+  "docomo-old-mini-4gb": {
+   "ok": true,
+   "lastOk": "2026-12-20"
+  },
+  "docomo-old-mini-10gb": {
+   "ok": true,
+   "lastOk": "2026-12-20"
+  },
+  "au-old-manekatsu-valuelink": {
+   "ok": true,
+   "lastOk": "2026-12-20"
+  },
+  "softbank-old-paytoku-unlimited": {
+   "ok": true,
+   "lastOk": "2026-12-20"
+  },
+  "softbank-old-paytoku-50gb": {
+   "ok": true,
+   "lastOk": "2026-12-20"
+  },
+  "softbank-old-paytoku-30gb": {
+   "ok": true,
+   "lastOk": "2026-12-20"
+  },
+  "softbank-old-merihari-unlimited": {
+   "ok": true,
+   "lastOk": "2026-12-20"
   }
  }
 }
