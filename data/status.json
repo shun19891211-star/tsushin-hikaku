@@ -1,245 +1,245 @@
 {
- "checkedAt": "2026-12-21",
+ "checkedAt": "2026-12-22",
  "results": {
   "docomo-1gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "docomo-3gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "docomo-unlimited": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "docomo-6gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "docomo-12gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "ahamo-40gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "ahamo-60gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "ahamo-120gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "au-unlimited": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "au-unlimited-manekatsu": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "povo-3gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "povo-5gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "povo-30gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "povo-360gb-year": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "uq-4gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "uq-30gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "uq-35gb-komikomi": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "softbank-unlimited": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "softbank-unlimited-paytoku": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "linemo-3gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "linemo-10gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "linemo-30gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "ymobile-5gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "ymobile-30gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "ymobile-35gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "rakuten-3gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "rakuten-20gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "rakuten-unlimited": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "iijmio-2gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "iijmio-5gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "iijmio-10gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "iijmio-15gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "iijmio-25gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "iijmio-35gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "iijmio-45gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "iijmio-55gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "mineo-3gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "mineo-7gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "mineo-15gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "mineo-30gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "mineo-50gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "mineo-unlimited-slow": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "nihontsushin-1gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "nihontsushin-20gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "nihontsushin-50gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "jcom-1gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "jcom-5gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "jcom-10gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "jcom-20gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "jcom-50gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "docomo-old-eximo-1gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "docomo-old-eximo-3gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "docomo-old-eximo-unlimited": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "docomo-old-mini-4gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "docomo-old-mini-10gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "au-old-manekatsu-valuelink": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "softbank-old-paytoku-unlimited": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "softbank-old-paytoku-50gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "softbank-old-paytoku-30gb": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   },
   "softbank-old-merihari-unlimited": {
    "ok": true,
-   "lastOk": "2026-12-21"
+   "lastOk": "2026-12-22"
   }
  }
 }
